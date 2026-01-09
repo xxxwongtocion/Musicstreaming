@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DarkX Music Streaming 🔥</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #00ffcc, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+        
+        .tagline {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .search-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 204, 0.1);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 0 2px rgba(0, 255, 204, 0.2);
+        }
+        
+        .search-box button {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #00ffcc, #00ccff);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.4);
+        }
+        
+        .player-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 15, 20, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-top: 1px solid rgba(0, 255, 204, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .track-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .track-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .track-text h4 {
+            color: #00ffcc;
+            margin-bottom: 5px;
+        }
+        
+        .track-text p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .player-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .player-btn {
+            background: transparent;
+            border: none;
+            color: #00ffcc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .player-btn:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+        
+        #results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .song-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 204, 0.1);
+        }
+        
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: rgba(0, 255, 204, 0.3);
+        }
+        
+        .song-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .song-content {
+            padding: 15px;
+        }
+        
+        .song-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .song-artist {
+            color: #00ffcc;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .song-album {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .song-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .play-btn {
+            background: linear-gradient(45deg, #00ffcc, #00ccff);
+            color: #000;
+        }
+        
+        .play-btn:hover {
+            background: linear-gradient(45deg, #00e6b8, #00b8e6);
+        }
+        
+        .download-btn {
+            background: rgba(0, 255, 204, 0.1);
+            color: #00ffcc;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+        }
+        
+        .download-btn:hover {
+            background: rgba(0, 255, 204, 0.2);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #00ffcc;
+            font-size: 1.2rem;
+        }
+        
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            text-align: center;
+            padding: 40px;
+            color: #ff5555;
+            font-size: 1.2rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #00ffcc;
+        }
+        
+        .now-playing {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 255, 204, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #00ffcc;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            #results {
+                grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+            }
+            
+            .player-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .track-info {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .player-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-fire"></i> DarkX Music Streaming 🔥</h1>
+            <p class="tagline">Stream and download your favorite music in high quality</p>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search for songs, artists, or albums...">
+                <button onclick="searchMusic()">
+                    <i class="fas fa-search"></i> SEARCH
+                </button>
+            </div>
+        </div>
+        
+        <div class="now-playing" id="now-playing">
+            <i class="fas fa-music"></i> Now Playing
+        </div>
+        
+        <div id="results">
+            <div class="empty-state">
+                <i class="fas fa-headphones-alt"></i>
+                <h3>Start Searching for Music</h3>
+                <p>Enter a song, artist, or album name above to find music</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="player-container" id="player-container">
+        <div class="player-controls">
+            <div class="track-info">
+                <img id="player-artwork" src="" alt="Album Art">
+                <div class="track-text">
+                    <h4 id="player-title">No song selected</h4>
+                    <p id="player-artist">Search and play a song</p>
+                </div>
+            </div>
+            
+            <div class="player-buttons">
+                <button class="player-btn" id="prev-btn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="player-btn" id="play-btn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="player-btn" id="next-btn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="player-btn" id="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <audio id="audio-player" controls style="display:none;"></audio>
+    </div>
+
+    <script>
+        let currentAudio = null;
+        let currentSongIndex = -1;
+        let songs = [];
+        
+        function searchMusic() {
+            const query = document.getElementById("search").value.trim();
+            const resultsDiv = document.getElementById("results");
+            
+            if (!query) {
+                resultsDiv.innerHTML = `
+                    <div class="error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Please enter a search term</h3>
+                        <p>Try searching for a song, artist, or album</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultsDiv.innerHTML = `
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Searching for "${query}"...</p>
+                </div>
+            `;
+            
+            fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=12`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.results && data.results.length > 0) {
+                        songs = data.results;
+                        displayResults(data.results);
+                    } else {
+                        resultsDiv.innerHTML = `
+                            <div class="error">
+                                <i class="fas fa-music"></i>
+                                <h3>No songs found</h3>
+                                <p>Try a different search term</p>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(() => {
+                    resultsDiv.innerHTML = `
+                        <div class="error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Error fetching songs</h3>
+                            <p>Please check your connection and try again</p>
+                        </div>
+                    `;
+                });
+        }
+        
+        function displayResults(results) {
+            const resultsDiv = document.getElementById("results");
+            resultsDiv.innerHTML = '';
+            
+            results.forEach((song, index) => {
+                const artwork = song.artworkUrl100 ? song.artworkUrl100.replace('100x100', '300x300') : 'https://via.placeholder.com/300x300/1a1a2e/00ffcc?text=No+Image';
+                const previewUrl = song.previewUrl || '#';
+                
+                const songCard = document.createElement('div');
+                songCard.className = 'song-card';
+                songCard.innerHTML = `
+                    <img src="${artwork}" alt="${song.trackName}" class="song-img">
+                    <div class="song-content">
+                        <h3 class="song-title">${song.trackName || 'Unknown Track'}</h3>
+                        <p class="song-artist">${song.artistName || 'Unknown Artist'}</p>
+                        <p class="song-album">${song.collectionName || 'Unknown Album'}</p>
+                        <div class="song-actions">
+                            <button class="action-btn play-btn" onclick="playSong(${index})">
+                                <i class="fas fa-play"></i> Play
+                            </button>
+                            <button class="action-btn download-btn" onclick="downloadSong('${previewUrl}', '${song.trackName || 'song'}')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                resultsDiv.appendChild(songCard);
+            });
+        }
+        
+        function playSong(index) {
+            const song = songs[index];
+            if (!song || !song.previewUrl) {
+                alert('This song is not available for playback');
+                return;
+            }
+            
+            currentSongIndex = index;
+            
+            // Update player UI
+            document.getElementById('player-artwork').src = song.artworkUrl100 ? song.artworkUrl100.replace('100x100', '300x300') : 'https://via.placeholder.com/300x300/1a1a2e/00ffcc?text=No+Image';
+            document.getElementById('player-title').textContent = song.trackName || 'Unknown Track';
+            document.getElementById('player-artist').textContent = `${song.artistName || 'Unknown Artist'} • ${song.collectionName || 'Unknown Album'}`;
+            
+            // Show player
+            document.getElementById('player-container').style.display = 'block';
+            document.getElementById('now-playing').style.display = 'block';
+            
+            // Stop current audio if playing
+            if (currentAudio) {
+                currentAudio.pause();
+                document.getElementById('play-btn').innerHTML = '<i class="fas fa-play"></i>';
+            }
+            
+            // Create new audio element
+            currentAudio = new Audio(song.previewUrl);
+            currentAudio.play();
+            
+            // Update play button
+            document.getElementById('play-btn').innerHTML = '<i class="fas fa-pause"></i>';
+            
+            // Set up event listeners
+            currentAudio.addEventListener('ended', () => {
+                document.getElementById('play-btn').innerHTML = '<i class="fas fa-play"></i>';
+            });
+            
+            currentAudio.addEventListener('pause', () => {
+                document.getElementById('play-btn').innerHTML = '<i class="fas fa-play"></i>';
+            });
+            
+            currentAudio.addEventListener('play', () => {
+                document.getElementById('play-btn').innerHTML = '<i class="fas fa-pause"></i>';
+            });
+            
+            // Scroll to player
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function downloadSong(url, name) {
+            if (!url || url === '#') {
+                alert('Download not available for this track');
+                return;
+            }
+            
+            // Create a temporary link to trigger download
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${name.replace(/[^a-z0-9]/gi, '_')}.mp3`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download feedback
+            const originalText = event.target.innerHTML;
+            event.target.innerHTML = '<i class="fas fa-check"></i> Downloaded!';
+            event.target.style.background = 'rgba(0, 255, 0, 0.2)';
+            event.target.style.color = '#00ff00';
+            
+            setTimeout(() => {
+                event.target.innerHTML = originalText;
+                event.target.style.background = '';
+                event.target.style.color = '';
+            }, 2000);
+        }
+        
+        // Player controls
+        document.getElementById('play-btn').addEventListener('click', function() {
+            if (currentAudio) {
+                if (currentAudio.paused) {
+                    currentAudio.play();
+                } else {
+                    currentAudio.pause();
+                }
+            }
+        });
+        
+        document.getElementById('prev-btn').addEventListener('click', function() {
+            if (songs.length > 0 && currentSongIndex > 0) {
+                playSong(currentSongIndex - 1);
+            }
+        });
+        
+        document.getElementById('next-btn').addEventListener('click', function() {
+            if (songs.length > 0 && currentSongIndex < songs.length - 1) {
+                playSong(currentSongIndex + 1);
+            }
+        });
+        
+        document.getElementById('close-btn').addEventListener('click', function() {
+            if (currentAudio) {
+                currentAudio.pause();
+            }
+            document.getElementById('player-container').style.display = 'none';
+            document.getElementById('now-playing').style.display = 'none';
+        });
+        
+        // Allow pressing Enter to search
+        document.getElementById('search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchMusic();
+            }
+        });
+        
+        // Show initial empty state
+        window.onload = function() {
+            document.getElementById('search').focus();
+        };
+    </script>
+</body>
+  </html>
